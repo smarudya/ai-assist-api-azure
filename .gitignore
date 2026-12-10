@@ -11,3 +11,19 @@ TestResults/
 *.snupkg
 appsettings.Local.json
 secrets.json
+
+## Secrets / local state (never commit)
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+appsettings.*.local.json
+*.tfstate
+*.tfstate.*
+*.db
+*.db-shm
+*.db-wal
+[Bb]in/
+[Oo]bj/

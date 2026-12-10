@@ -1,3 +1,4 @@
+using AiAssist.Api.Configuration;
 using AiAssist.Api.Models;
 using AiAssist.Api.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -11,8 +12,10 @@ public sealed class AssistController(AssistService assistService) : ControllerBa
 {
     [HttpPost]
     [EnableRateLimiting("assist")]
+    [RequestSizeLimit(AssistLimits.MaxRequestBodyBytes)]
     [ProducesResponseType(typeof(AssistResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status413PayloadTooLarge)]
     [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<ActionResult<AssistResponse>> PostAsync([FromBody] AssistRequest request, CancellationToken cancellationToken)
     {
